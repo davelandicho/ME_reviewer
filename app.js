@@ -88,7 +88,8 @@ function beep(type) {
 const SUBJECTS = [
   { key: 'md',         name: 'Machine Design', file: 'questions.js' },
   { key: 'math',       name: 'Math',           file: 'questions-math.js' },
-  { key: 'pipe',       name: 'Pipe',           file: 'questions-pipe.js' }
+  { key: 'pipe',       name: 'Pipe',           file: 'questions-pipe.js' },
+  { key: 'conv',       name: 'Conversion',     file: 'questions-conversion.js' }
 ];
 window.BANKS = window.BANKS || {};
 const subjectOf = key => SUBJECTS.find(s => s.key === key) || SUBJECTS[0];

@@ -14,7 +14,7 @@ const json = (data, status = 200) =>
 const str = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
 function checkPin(given) {
-  const pin = process.env.UPLOAD_PIN;
+  const pin = (globalThis.Netlify?.env?.get("UPLOAD_PIN") ?? process.env.UPLOAD_PIN ?? "").trim();
   if (!pin) return "Uploading is turned off: set UPLOAD_PIN in Netlify first.";
   if (String(given || "") !== pin) return "Wrong PIN.";
   return null;
